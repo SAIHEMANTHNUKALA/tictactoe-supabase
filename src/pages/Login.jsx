@@ -23,6 +23,8 @@ export default function Login() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
+        setMessage('Login successful! Redirecting...')
+        await new Promise((resolve) => setTimeout(resolve, 1500))
       }
     } catch (err) {
       setError(err.message)
